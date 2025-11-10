@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Lighting Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+            <path d="M9 18h6"></path>
+            <path d="M10 22h4"></path>
+          </svg>
+          <h1>SLESP Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <div class="badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Last updated: Just now</span>
+          </div>
+          <button class="btn btn-small">Settings</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Metric Cards -->
+      <div class="metric-cards">
+        <div class="card metric-card">
+          <div class="card-header">
+            <h3>Total Energy Saved</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="m16 12-4 4-4-4"></path>
+              <path d="M12 8v8"></path>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div class="metric-value">63.2%</div>
+            <p class="metric-change">+2.5% from last month</p>
+          </div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-header">
+            <h3>Active Lights</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small">
+              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div class="metric-value">42/120</div>
+            <p class="metric-change">35% currently active</p>
+          </div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-header">
+            <h3>Faults Detected</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div class="metric-value">3</div>
+            <p class="metric-change">2 critical, 1 warning</p>
+          </div>
+        </div>
+
+        <div class="card metric-card">
+          <div class="card-header">
+            <h3>CO₂ Reduction</h3>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small">
+              <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+              <path d="M3 9h18"></path>
+              <path d="M3 15h18"></path>
+              <path d="M9 3v18"></path>
+              <path d="M15 3v18"></path>
+            </svg>
+          </div>
+          <div class="card-content">
+            <div class="metric-value">12.4 tons</div>
+            <p class="metric-change">Since implementation</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tabs-list">
+          <button class="tab-button active" data-tab="overview">Overview</button>
+          <button class="tab-button" data-tab="analytics">Analytics</button>
+          <button class="tab-button" data-tab="controls">Controls</button>
+          <button class="tab-button" data-tab="alerts">Alerts</button>
+        </div>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+          <!-- Overview Tab -->
+          <div class="tab-pane active" id="overview">
+            <div class="grid-layout">
+              <div class="card chart-card span-2">
+                <div class="card-header">
+                  <h3>Energy Consumption</h3>
+                  <p>Daily energy usage compared to baseline</p>
+                </div>
+                <div class="card-content">
+                  <canvas id="energyConsumptionChart" height="350"></canvas>
+                </div>
+              </div>
+
+              <div class="card system-status-card row-span-2">
+                <div class="card-header">
+                  <h3>System Status</h3>
+                  <p>Current status of lighting systems</p>
+                </div>
+                <div class="card-content" id="systemStatus">
+                  <!-- System status content will be loaded with JavaScript -->
+                </div>
+              </div>
+
+              <div class="card map-card span-2">
+                <div class="card-header">
+                  <h3>Lighting Map</h3>
+                  <p>Geographic distribution of lighting systems</p>
+                </div>
+                <div class="card-content">
+                  <div id="lightingMap" class="lighting-map">
+                    <!-- Map will be rendered with JavaScript -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Tab -->
+          <div class="tab-pane" id="analytics">
+            <div class="grid-layout-2">
+              <div class="card">
+                <div class="card-header">
+                  <h3>AI Insights</h3>
+                  <p>Predictive analytics and usage patterns</p>
+                </div>
+                <div class="card-content">
+                  <div>
+                    <h4>Traffic Pattern Analysis</h4>
+                    <canvas id="trafficPatternChart" height="200"></canvas>
+                  </div>
+                  <div class="ai-insights">
+                    <h4>AI-Generated Insights</h4>
+                    <div id="aiInsights">
+                      <!-- AI insights will be loaded with JavaScript -->
+                    </div>
+                  </div>
+                  <div class="prediction-box">
+                    <h4>Predicted Energy Savings</h4>
+                    <div class="prediction">
+                      <span>Next 30 days prediction:</span>
+                      <span class="prediction-value">65.8% reduction</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3>Lighting Schedule</h3>
+                  <p>Automated lighting schedules and adjustments</p>
+                </div>
+                <div class="card-content">
+                  <div id="lightingSchedule">
+                    <!-- Lighting schedule will be loaded with JavaScript -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Tab -->
+          <div class="tab-pane" id="controls">
+            <div class="card">
+              <div class="card-header">
+                <h3>Lighting Controls</h3>
+                <p>Manual override and system adjustments</p>
+              </div>
+              <div class="card-content">
+                <div class="controls-container">
+                  <div class="control-section">
+                    <h4>Location Selection</h4>
+                    <select id="locationSelect" class="select">
+                      <option value="all">All Locations</option>
+                      <option value="main-campus">Main Campus</option>
+                      <option value="library">Library Area</option>
+                      <option value="student-center">Student Center</option>
+                      <option value="sports">Sports Complex</option>
+                      <option value="admin">Administration Block</option>
+                      <option value="parking">Parking Area</option>
+                      <option value="dorms">Dormitories</option>
+                      <option value="research">Research Center</option>
+                    </select>
+                  </div>
+
+                  <div class="control-section">
+                    <div class="control-header">
+                      <h4>Brightness Control</h4>
+                      <div class="toggle-container">
+                        <label for="autoMode">Auto Mode</label>
+                        <div class="toggle">
+                          <input type="checkbox" id="autoMode" checked>
+                          <span class="toggle-slider"></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="brightness-control">
+                      <div class="brightness-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small">
+                          <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+                          <path d="M9 18h6"></path>
+                          <path d="M10 22h4"></path>
+                        </svg>
+                        <span>Brightness: <span id="brightnessValue">70</span>%</span>
+                      </div>
+                      <input type="range" id="brightnessSlider" min="0" max="100" value="70" class="slider" disabled>
+                      <div class="slider-labels">
+                        <span>0%</span>
+                        <span>50%</span>
+                        <span>100%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="control-section">
+                    <h4>System Controls</h4>
+                    <div class="power-controls">
+                      <div class="control-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small">
+                          <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                          <line x1="12" x2="12" y1="2" y2="12"></line>
+                        </svg>
+                        <span>Power Control</span>
+                      </div>
+                      <div class="button-group">
+                        <button class="btn btn-outline">Turn Off</button>
+                        <button class="btn btn-primary">Turn On</button>
+                      </div>
+                    </div>
+                    <div class="emergency-control">
+                      <div class="control-label">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-small">
+                          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                          <path d="M12 9v4"></path>
+                          <path d="M12 17h.01"></path>
+                        </svg>
+                        <span>Emergency Mode</span>
+                      </div>
+                      <div class="toggle">
+                        <input type="checkbox" id="emergencyMode">
+                        <span class="toggle-slider"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerts Tab -->
+          <div class="tab-pane" id="alerts">
+            <div class="card">
+              <div class="card-header">
+                <h3>Fault Alerts</h3>
+                <p>System warnings and critical issues</p>
+              </div>
+              <div class="card-content">
+                <div id="faultAlerts" class="fault-alerts">
+                  <!-- Fault alerts will be loaded with JavaScript -->
+                </div>
+                <div class="alert-actions">
+                  <button class="btn btn-outline">Mark All as Read</button>
+                  <button class="btn btn-link">View All Alerts</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p>Smart Lighting for Energy Saving in Public Spaces (SLESP) &copy; <span id="currentYear"></span> Mulungushi University</p>
+        <div class="footer-links">
+          <button class="btn btn-ghost">Help</button>
+          <button class="btn btn-ghost">Documentation</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
